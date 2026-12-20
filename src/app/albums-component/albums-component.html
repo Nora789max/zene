@@ -1,0 +1,48 @@
+<!--
+/*
+* File: albums-component.html
+* Author: Firle Nóra
+* Copyright: 2026-12-20, Firle Nóra
+* Group: Szoft II-E
+* Date: 2026-12-20
+* Github: https://github.com/Nora789max
+* Licenc: MIT
+*/
+
+-->
+<h2>Albumok listája</h2>
+<div class="card shadow-sm mx-auto" style="max-width: 900px;">
+    <div class="card-body p-0">
+        <table class="table table-striped text-center mb-0 bg-primary">
+            <thead>
+                <tr>
+                    <th>Előadó</th>
+                    <th>Album címe</th>
+                    <th>Kiadás éve</th>
+                    <th>Műfaj</th>
+                    <th>Hossz (perc)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (album of albumok; track album.cim) {
+                <tr>
+                    <td>{{ album.eloado }}</td>
+                    <td>
+                        {{ album.cim }}
+                        @if (album.hossz > 50) {
+                        <span class="dupla-badge badge bg-danger">Dupla album</span>
+                        }
+                    </td>
+                    <td>{{ album.ev }}</td>
+                    <td>{{ album.mufaj }}</td>
+                    <td>{{ album.hossz }} perc</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+    <p class="osszesites">
+        <strong>Összes zene hossza:</strong> {{ osszesPerc }} perc
+    </p>
